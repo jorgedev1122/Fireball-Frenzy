@@ -1,0 +1,8 @@
+{
+  "id": "arena-classic",
+  "name": "Arena Classic",
+  "width": 1600,
+  "height": 960,
+  "spawnPoints": [[800,700],[350,260],[1250,260],[1200,730]],
+  "obstacles": []
+}

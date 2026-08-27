@@ -1,0 +1,18 @@
+/* External character-card artwork replaces the CSS mock card. */
+.character-card {
+  width: 230px;
+  height: 310px;
+  padding: 0;
+  border: 2px solid #64718c;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: #151d2d;
+}
+
+.character-card::after { content: none; }
+.character-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.character-card img { width: 100%; height: 100%; display: block; object-fit: cover; position: relative; z-index: 1; }
+.character-card img.missing-card { display: none; }
+.card-placeholder { position: absolute; inset: 0; display: grid; place-content: center; padding: 22px; text-align: center; color: #94a3bb; background: linear-gradient(135deg, #202b42, #121a2b); font-size: .72rem; line-height: 1.6; letter-spacing: .04em; }
+.detail-label { color: var(--cyan); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }

@@ -1,0 +1,10 @@
+{
+  "id": "jorge",
+  "name": "JORGE",
+  "overall": 94,
+  "className": "ESQUIVADOR",
+  "rarity": "Lendário",
+  "cardImage": "./assets/images/cards/jorge-card.png",
+  "attributes": { "vel": 96, "arm": 86, "peg": 85, "esq": 98, "vis": 96, "res": 97 },
+  "bio": "Um competidor implacável que transforma reflexos quase impossíveis em vantagem."
+}

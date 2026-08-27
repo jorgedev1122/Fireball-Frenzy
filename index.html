@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10141f" />
+    <title>Fireball Frenzy</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./card-overrides.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="gameCanvas" aria-label="Arena do Fireball Frenzy"></canvas>
+
+      <section id="mainMenu" class="screen active">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="brand">
+          <span class="brand-kicker">BATTLE DODGEBALL</span>
+          <h1>FIREBALL<br /><em>FRENZY</em></h1>
+          <p>O último sobrevivente domina a arena.</p>
+        </div>
+        <nav class="menu-actions" aria-label="Menu principal">
+          <button class="primary" data-action="play">
+            Jogar <span>↗</span>
+          </button>
+          <button data-action="characters">Personagens</button>
+          <button data-action="settings">Configurações</button>
+          <button data-action="credits">Créditos</button>
+          <button data-action="exit">Sair</button>
+        </nav>
+        <p class="footer-tag">v1.0.0 · WEB ARENA</p>
+      </section>
+
+      <section
+        id="characterMenu"
+        class="screen panel-screen"
+        aria-hidden="true"
+      >
+        <header>
+          <button class="icon-button" data-action="back">←</button>
+          <div>
+            <h2>Personagens</h2>
+          </div>
+        </header>
+        <div class="character-browser">
+          <button
+            class="nav-arrow"
+            data-action="prev-character"
+            aria-label="Personagem anterior"
+          >
+            ‹
+          </button>
+          <div id="characterCards" class="cards"></div>
+          <button
+            class="nav-arrow"
+            data-action="next-character"
+            aria-label="Próximo personagem"
+          >
+            ›
+          </button>
+        </div>
+        <article id="characterDetail" class="character-detail"></article>
+      </section>
+
+      <section id="settingsMenu" class="screen panel-screen" aria-hidden="true">
+        <header>
+          <button class="icon-button" data-action="back">←</button>
+          <div>
+            <span>SISTEMA</span>
+            <h2>Configurações</h2>
+          </div>
+        </header>
+        <div class="settings-card">
+          <label
+            >Música
+            <input
+              id="musicVolume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.35" /></label
+          ><label
+            >Efeitos
+            <input
+              id="sfxVolume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.55" /></label
+          ><label
+            >FOV / Zoom
+            <input
+              id="fovSlider"
+              type="range"
+              min="0.8"
+              max="1.6"
+              step="0.05"
+              value="1" /></label
+          ><label
+            ><input id="screenShake" type="checkbox" checked /> Tremor de
+            tela</label
+          >
+        </div>
+      </section>
+
+      <section id="creditsMenu" class="screen panel-screen" aria-hidden="true">
+  <header>
+    <button class="icon-button" data-action="back">←</button>
+
+    <div>
+      <span>FIREBALL FRENZY</span>
+      <h2>Créditos</h2>
+    </div>
+  </header>
+
+  <div class="credits-portfolio">
+
+    <!-- PERFIL -->
+    <div class="credits-profile">
+
+      <div class="credits-avatar">
+        JE
+      </div>
+
+      <div>
+        <span class="credits-label">DESENVOLVEDOR</span>
+        <h1>Jorge Enrique</h1>
+        <p>
+          Front-end Developer & Game Developer
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- SOBRE -->
+    <div class="credits-section">
+
+      <div class="credits-section-title">
+        <span>01</span>
+        <h3>Sobre o projeto</h3>
+      </div>
+
+      <p>
+        <trong></trong>Fireball<strong/> Frenzy é um jogo de queimada com uma pegada arcade, criado para transformar um esporte simples e divertido em uma experiência cheia de ação.
+
+A ideia é simples: entre na arena, desvie das bolas, acerte seus adversários e seja o último de pé.
+
+O projeto foi desenvolvido do zero com HTML, CSS e JavaScript, unindo programação, gameplay e criatividade para criar uma experiência própria e que continue evoluindo com novas mecânicas, personagens e modos de jogo.
+
+Entre na arena. Pegue a bola. Não seja atingido.
+      </p>
+
+    </div>
+
+
+    <!-- TECNOLOGIAS -->
+    <div class="credits-section">
+
+      <div class="credits-section-title">
+        <span>02</span>
+        <h3>Tecnologias</h3>
+      </div>
+
+      <div class="credits-tech">
+
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        <span>WebGL</span>
+        <span>GLSL</span>
+        <span>Web Audio API</span>
+
+      </div>
+
+    </div>
+
+
+    <!-- DESENVOLVIMENTO -->
+    <div class="credits-section">
+
+      <div class="credits-section-title">
+        <span>03</span>
+        <h3>Desenvolvimento</h3>
+      </div>
+
+      <div class="credits-stats">
+
+        <div>
+          <strong>🖳</strong>
+          <span>Desenvolvedor</span>
+        </div>
+
+        <div>
+          <strong>𖡎</strong>
+          <span>Ideias</span>
+        </div>
+
+        <div>
+          <strong>100%</strong>
+          <span>Código próprio</span>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LINKS -->
+    <div class="credits-links">
+
+      <a
+        href="https://github.com/jorgedev1122"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub</span>
+        <span>↗</span>
+      </a>
+
+      <a
+        href="https://jorgedev1122.github.io/Portifolio/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Portfólio</span>
+        <span>↗</span>
+      </a>
+
+    </div>
+
+
+    <p class="credits-footer">
+      FIREBALL FRENZY · Desenvolvido por Jorge Enrique
+    </p>
+
+  </div>
+</section>
+
+      <section id="hud" class="hidden" aria-label="Informações da partida">
+        <div class="hud-top">
+          <div id="playerInfo" class="hud-card"></div>
+          <div class="match-info">
+            <span id="survivors">4 SOBREVIVENTES</span
+            ><strong id="timer">00:00</strong>
+          </div>
+          <div id="ballOwner" class="hud-card right">BOLA LIVRE</div>
+        </div>
+        <div class="hud-bottom">
+          <div class="stamina-wrap">
+            <span>STAMINA</span>
+            <div class="meter"><i id="staminaBar"></i></div>
+          </div>
+          <div class="dash-wrap">
+            <span id="dashText">DASH PRONTO</span>
+            <div class="dash-key">SPACE</div>
+          </div>
+          <div id="fps">60 FPS</div>
+        </div>
+        <div id="controls">
+          WASD mover · Mouse mirar · <b>clique</b> arremessar · <b>E</b> agarrar
+          · <b>ESPAÇO</b> dash
+        </div>
+      </section>
+      <section id="matchResult" class="result hidden">
+        <span id="resultKicker">PARTIDA ENCERRADA</span>
+        <h2 id="resultTitle">VITÓRIA!</h2>
+        <p id="resultText"></p>
+        <button class="primary" data-action="restart">
+          Jogar novamente <span>↗</span></button
+        ><button data-action="menu">Menu principal</button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+  </body>
+</html>

@@ -1,0 +1,959 @@
+:root {
+  --ink: #eef2f7;
+  --muted: #8b95a8;
+  --panel: #121722cc;
+  --orange: #7f8aa6;
+  --gold: #c4c9d6;
+  --cyan: #7b8ba6;
+  --accent: #4c5b72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #0a0e18;
+  color: var(--ink);
+  font-family:
+    Inter,
+    Segoe UI,
+    Arial,
+    sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #64718c66;
+  background: #202a40cc;
+  padding: 14px 22px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateX(5px);
+  border-color: var(--accent);
+  background: #223041;
+}
+
+.hidden {
+  display: none !important;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* =========================================================
+   AMBIENTE
+========================================================= */
+
+.ambient {
+  position: absolute;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  animation: float 8s ease-in-out infinite;
+}
+
+.ambient-one {
+  background: #65758f;
+  left: -18%;
+  top: -15%;
+}
+
+.ambient-two {
+  background: #2d3648;
+  right: -15%;
+  bottom: -20%;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  50% {
+    transform: translate(80px, 40px) scale(1.18);
+  }
+}
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.brand {
+  z-index: 1;
+  width: min(460px, 84vw);
+  margin-right: 8vw;
+}
+
+.brand-kicker,
+header span,
+#resultKicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.brand h1 {
+  font-size: clamp(3.8rem, 10vw, 8rem);
+  line-height: 0.75;
+  letter-spacing: -0.09em;
+  margin: 20px 0 30px;
+}
+
+.brand h1 em {
+  font-style: normal;
+  color: var(--gold);
+  text-shadow: 0 6px 0 #5b6170;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.menu-actions {
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+  width: min(280px, 78vw);
+}
+
+.menu-actions button {
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent) !important;
+}
+
+.footer-tag {
+  position: absolute;
+  bottom: 24px;
+  color: #71809c;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================================
+   PAINÉIS / TELAS
+========================================================= */
+
+.panel-screen {
+  background:
+    radial-gradient(circle at 80% 10%, #26345b66, transparent 32%),
+    #0c1120;
+
+  padding: 40px 6vw;
+
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-direction: column;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.panel-screen header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  margin-bottom: 50px;
+
+  flex-shrink: 0;
+}
+
+.panel-screen h2 {
+  margin: 3px 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.icon-button {
+  padding: 10px 14px;
+  font-size: 1.5rem;
+}
+
+/* =========================================================
+   PERSONAGENS
+========================================================= */
+
+.character-browser {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  gap: 18px;
+
+  margin-top: 8px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-card {
+  width: 230px;
+  height: 310px;
+
+  background: linear-gradient(145deg, #ff8d35, #b92816 70%);
+
+  border: 2px solid #ffc348;
+  border-radius: 14px;
+
+  padding: 18px;
+
+  box-shadow: 0 18px 30px #0008;
+
+  position: relative;
+  overflow: hidden;
+
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+.character-card.is-active {
+  transform: scale(1);
+  opacity: 1;
+  border-color: var(--gold);
+}
+
+.character-card:after {
+  content: "94";
+
+  position: absolute;
+  right: -8px;
+  bottom: -34px;
+
+  font-size: 10rem;
+  font-weight: 900;
+
+  color: #fff2;
+
+  letter-spacing: -0.15em;
+}
+
+.character-card h3 {
+  font-size: 2.1rem;
+  margin: 128px 0 0;
+
+  position: relative;
+  z-index: 1;
+}
+
+.character-card p {
+  position: relative;
+  z-index: 1;
+
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+}
+
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  font-size: 1.8rem;
+
+  border: 1px solid #64718c66;
+  background: rgba(16, 24, 38, 0.8);
+}
+
+.nav-arrow:hover {
+  transform: translateX(0);
+  border-color: var(--gold);
+}
+
+/* =========================================================
+   DETALHES DO PERSONAGEM
+========================================================= */
+
+.character-detail {
+  width: min(900px, 90vw);
+
+  margin: 40px auto 80px;
+
+  color: var(--muted);
+
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+.character-detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 24px 30px;
+
+  border: 1px solid #64718c44;
+  border-radius: 16px;
+
+  background: rgba(12, 17, 32, 0.45);
+
+  backdrop-filter: blur(8px);
+}
+
+.character-detail h3 {
+  font-size: 1.4rem;
+
+  color: #fff;
+
+  margin: 0;
+
+  text-align: center;
+}
+
+.character-detail p {
+  margin: 0;
+  text-align: center;
+}
+
+.character-detail .detail-label {
+  text-align: center;
+}
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+.settings-card {
+  width: min(900px, 100%);
+  padding-bottom: 60px;
+}
+
+.settings-card label {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin: 22px 0;
+
+  color: var(--muted);
+}
+
+input[type="range"] {
+  accent-color: var(--orange);
+}
+
+/* =========================================================
+   CRÉDITOS
+========================================================= */
+
+.credits-portfolio {
+  width: 100%;
+
+  min-height: 100%;
+
+  padding: 0 0 80px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  background: transparent;
+
+  box-shadow: none;
+
+  overflow: visible;
+}
+
+/* =========================================================
+   PERFIL
+========================================================= */
+
+.credits-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid #64718c33;
+}
+
+.credits-avatar {
+  width: 85px;
+  height: 85px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 16px;
+
+  background: #fdfcff;
+
+  color: #010101;
+
+  font-size: 26px;
+  font-weight: 900;
+
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.credits-label {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #6a696c;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.credits-profile h1 {
+  margin: 0;
+
+  color: var(--ink);
+
+  font-size: clamp(28px, 4vw, 42px);
+
+  line-height: 1.1;
+}
+
+.credits-profile p {
+  margin: 6px 0 0;
+
+  color: var(--muted);
+
+  font-size: 15px;
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.credits-section {
+  width: 100%;
+
+  padding: 25px 0;
+
+  border-bottom: 1px solid #64718c33;
+
+  background: transparent;
+}
+
+.credits-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.credits-section-title span {
+  color: #faf7ff;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+.credits-section-title h3 {
+  margin: 0;
+
+  color: var(--ink);
+
+  font-size: 19px;
+}
+
+.credits-section > p {
+  max-width: 1000px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+/* =========================================================
+   TECNOLOGIAS
+========================================================= */
+
+.credits-tech {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.credits-tech span {
+  padding: 8px 12px;
+
+  border: 1px solid #64718c44;
+  border-radius: 7px;
+
+  background: rgba(139, 92, 246, 0.06);
+
+  color: #faf7ff;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ESTATÍSTICAS
+========================================================= */
+
+.credits-stats {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+}
+
+.credits-stats div {
+  padding: 18px;
+
+  border: 1px solid #64718c33;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  text-align: center;
+}
+
+.credits-stats strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #faf7ff;
+
+  font-size: 24px;
+}
+
+.credits-stats span {
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.credits-links {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+.credits-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 18px;
+
+  border: 1px solid #64718c44;
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  color: var(--ink);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.credits-links a:hover {
+  border-color: #faf7ff;
+
+  background: rgba(139, 92, 246, 0.08);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.credits-footer {
+  margin-top: 2px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  text-align: center;
+}
+
+/* =========================================================
+   HUD
+========================================================= */
+
+#hud {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  padding: 24px;
+}
+
+.hud-top,
+.hud-bottom {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hud-card,
+.match-info {
+  background: #121a2bd9;
+
+  border: 1px solid #6c789650;
+
+  backdrop-filter: blur(8px);
+
+  padding: 10px 14px;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.hud-card.right {
+  text-align: right;
+}
+
+.match-info {
+  text-align: center;
+}
+
+.match-info span {
+  display: block;
+
+  color: var(--cyan);
+
+  font-size: 0.65rem;
+}
+
+.match-info strong {
+  font-size: 1.4rem;
+}
+
+.hud-bottom {
+  position: absolute;
+
+  bottom: 24px;
+
+  left: 24px;
+  right: 24px;
+
+  align-items: end;
+}
+
+.stamina-wrap span,
+.dash-wrap span {
+  font-size: 0.65rem;
+
+  color: var(--muted);
+
+  letter-spacing: 0.12em;
+}
+
+.meter {
+  width: 200px;
+  height: 7px;
+
+  background: #2a3449;
+
+  margin-top: 8px;
+}
+
+.meter i {
+  display: block;
+
+  height: 100%;
+  width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--orange),
+    var(--gold)
+  );
+
+  transition: width 0.15s;
+}
+
+.dash-wrap {
+  text-align: center;
+}
+
+.dash-key {
+  border: 1px solid #73809b;
+
+  padding: 8px;
+
+  margin-top: 8px;
+
+  font-size: 0.7rem;
+}
+
+#fps {
+  color: #aab5c9;
+
+  font-size: 0.7rem;
+}
+
+#controls {
+  position: absolute;
+
+  bottom: 26px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 0.7rem;
+
+  color: #aab5c9;
+}
+
+/* =========================================================
+   RESULTADO
+========================================================= */
+
+.result {
+  position: absolute;
+  inset: 0;
+
+  background: #090d17dd;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-direction: column;
+
+  text-align: center;
+}
+
+.result:not(.hidden) {
+  display: flex;
+}
+
+.result h2 {
+  font-size: clamp(3rem, 8vw, 6rem);
+
+  margin: 8px;
+
+  color: var(--gold);
+}
+
+.result p {
+  color: var(--muted);
+
+  margin: 0 0 25px;
+}
+
+.result button {
+  width: 250px;
+
+  text-align: center;
+
+  margin: 5px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .brand {
+    margin: 0;
+  }
+
+  .menu-actions {
+    position: absolute;
+
+    bottom: 12vh;
+  }
+
+  .character-detail {
+    width: 92vw;
+
+    position: static;
+
+    margin-top: 15px;
+  }
+
+  .panel-screen {
+    padding: 25px 5vw;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .panel-screen header {
+    margin-bottom: 35px;
+  }
+
+  .hud-bottom {
+    bottom: 12px;
+  }
+
+  .meter {
+    width: 110px;
+  }
+
+  #controls {
+    display: none;
+  }
+
+  /* =======================================================
+     CRÉDITOS MOBILE
+  ======================================================= */
+
+  .credits-portfolio {
+    width: 100%;
+
+    min-height: 100%;
+
+    padding: 0 0 60px;
+
+    gap: 18px;
+  }
+
+  .credits-profile {
+    gap: 14px;
+
+    padding-bottom: 20px;
+  }
+
+  .credits-avatar {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 13px;
+
+    font-size: 20px;
+  }
+
+  .credits-profile h1 {
+    font-size: 25px;
+  }
+
+  .credits-profile p {
+    font-size: 12px;
+  }
+
+  .credits-label {
+    font-size: 10px;
+  }
+
+  .credits-section {
+    padding: 19px 0;
+  }
+
+  .credits-section-title h3 {
+    font-size: 17px;
+  }
+
+  .credits-section > p {
+    font-size: 13px;
+  }
+
+  .credits-tech {
+    gap: 7px;
+  }
+
+  .credits-tech span {
+    padding: 7px 9px;
+
+    font-size: 10px;
+  }
+
+  .credits-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .credits-stats div {
+    padding: 14px;
+  }
+
+  .credits-links {
+    grid-template-columns: 1fr;
+  }
+
+  .credits-links a {
+    padding: 13px 15px;
+
+    font-size: 12px;
+  }
+}
