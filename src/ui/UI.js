@@ -44,7 +44,7 @@ export class UI {
       const card = document.createElement("button");
       card.className = "character-card";
       card.setAttribute("aria-label", `Selecionar ${c.name}`);
-      card.innerHTML = `<img src="${c.cardImage}" alt="Carta de ${c.name}" onerror="this.classList.add('missing-card')"><span class="card-placeholder">Coloque a carta PNG em<br>assets/images/cards/jorge-card.png</span>`;
+      card.innerHTML = `<img src="${c.cardImage}" alt="Carta de ${c.name}" onerror="this.classList.add('missing-card')"><span class="card-placeholder">Coloque a carta PNG em<br>assets/images/cards/-card.png</span>`;
       card.onclick = () => this.selectCharacter(index);
       root.append(card);
     });

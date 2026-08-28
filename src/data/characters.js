@@ -1,14 +1,13 @@
 /** Character registry. New cards can be registered from JSON without touching gameplay. */
 export const CHARACTERS = [
   {
-    id: "jorge",
-    name: "JORGE",
+    id: "gray",
+    name: "The gray",
     overall: 94,
     className: "ESQUIVADOR",
     rarity: "Lendário",
-    cardImage: "./assets/JorgeCard.png",
-    cardImageAlt: "Jorge Card",
-    cardImagePortrait: "./assets/JorgeCardPortrait.png",
+    cardImage: "./assets/The-Gray.jpeg",
+    cardImageAlt: "The Gray Card",
     bio: "Um competidor implacável que transforma reflexos quase impossíveis em vantagem.",
     attributes: { vel: 96, arm: 86, peg: 85, esq: 98, vis: 96, res: 97 },
     palette: ["#ffb12e", "#ef4323"],

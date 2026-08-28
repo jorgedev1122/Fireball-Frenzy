@@ -1,10 +1,10 @@
 {
-  "id": "jorge",
-  "name": "JORGE",
+  "id": "gray",
+  "name": "THE GRAY",
   "overall": 94,
   "className": "ESQUIVADOR",
   "rarity": "Lendário",
-  "cardImage": "./assets/images/cards/jorge-card.png",
+  "cardImage": "./assets/images/cards/The-Gray.jpeg",
   "attributes": { "vel": 96, "arm": 86, "peg": 85, "esq": 98, "vis": 96, "res": 97 },
   "bio": "Um competidor implacável que transforma reflexos quase impossíveis em vantagem."
 }

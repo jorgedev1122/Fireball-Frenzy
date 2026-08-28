@@ -103,9 +103,8 @@ canvas {
   }
 }
 
-/* =========================================================
-   MENU
-========================================================= */
+
+ /*  MENU */
 
 .brand {
   z-index: 1;
@@ -220,7 +219,7 @@ header span,
   width: 100%;
   gap: 18px;
 
-  margin-top: 8px;
+  margin-top: 118px;
 }
 
 .cards {
@@ -232,7 +231,7 @@ header span,
 }
 
 .character-card {
-  width: 230px;
+  width: 500px;
   height: 310px;
 
   background: linear-gradient(145deg, #ff8d35, #b92816 70%);
@@ -338,9 +337,6 @@ header span,
 
   border: 1px solid #64718c44;
   border-radius: 16px;
-
-  background: rgba(12, 17, 32, 0.45);
-
   backdrop-filter: blur(8px);
 }
 

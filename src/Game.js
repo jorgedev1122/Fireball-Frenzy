@@ -62,11 +62,11 @@ export class Game {
     this.players = [
       new Player({
         id: "human",
-        name: "JORGE",
+        name: "GRAY",
         character: c,
-        x: 800,
+        x: 350,
         y: 700,
-        color: "#ffb32c",
+        color: "#4c4c4c",
         isHuman: true,
       }),
       new Player({
